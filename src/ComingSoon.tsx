@@ -305,13 +305,6 @@ export function ComingSoon() {
                         aria-labelledby="cs-editorial-title"
                     >
                         <article className="cs-modal cs-editorial-modal">
-                            <div className="cs-editorial-bar">
-                                <img
-                                    className="cs-editorial-logo"
-                                    src={logo}
-                                    alt="MOOL"
-                                />
-                            </div>
                             <div className="cs-editorial-body">
                                 <span className="cs-editorial-eyebrow">FOUNDING EDITORIAL</span>
                                 <h2 id="cs-editorial-title" className="cs-editorial-title">

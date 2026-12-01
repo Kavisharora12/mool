@@ -321,29 +321,29 @@ body:has(.cs-shell) {
 /* Hero COMING SOON text */
 .cs-coming-soon-wrap {
     position: absolute;
-    top: clamp(74px, 11vw, 128px);
+    top: clamp(56px, 9vw, 106px);
     left: 0;
     right: 0;
     z-index: 15;
     display: flex;
     justify-content: center;
     pointer-events: none;
-    padding-inline: 16px;
+    padding-inline: 12px;
 }
 
 .cs-coming-soon {
     margin: 0;
     font-family: "Oswald", "Impact", "Arial Narrow", sans-serif;
     font-weight: 700;
-    font-size: clamp(3.3rem, 11.5vw, 7.2rem);
-    line-height: 0.95;
+    font-size: clamp(4.2rem, 15.5vw, 10.5rem);
+    line-height: 0.92;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: #fdf3dc;
     text-align: center;
     text-shadow:
-        0 0 30px rgba(255, 229, 173, 0.55),
-        0 4px 20px rgba(16, 4, 20, 0.72);
+        0 0 34px rgba(255, 229, 173, 0.6),
+        0 4px 22px rgba(16, 4, 20, 0.75);
 }
 
 /* Featured Preview Modal */
@@ -500,22 +500,7 @@ body:has(.cs-shell) {
     display: flex;
     flex-direction: column;
     max-height: calc(100svh - 140px);
-}
-
-.cs-editorial-bar {
-    flex: none;
-    background: #26082d;
-    border-bottom: 2px solid #e0a82e;
-    padding: 14px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.cs-editorial-logo {
-    width: min(170px, 46vw);
-    height: auto;
-    display: block;
+    border-top: 4px solid #e0a82e;
 }
 
 .cs-editorial-body {
