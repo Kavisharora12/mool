@@ -493,14 +493,13 @@ body:has(.cs-shell) {
     color: #26082d;
 }
 
-/* Founding Editorial Article Popup (no close button) */
+/* Founding Editorial Article Popup */
 .cs-editorial-modal {
     width: min(100%, 620px);
     background: #fffdf9;
     display: flex;
     flex-direction: column;
     max-height: calc(100svh - 140px);
-    border-top: 4px solid #e0a82e;
 }
 
 .cs-editorial-body {

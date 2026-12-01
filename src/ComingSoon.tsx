@@ -126,7 +126,7 @@ const deskCards = [
 ];
 
 export function ComingSoon() {
-    const [activePopup, setActivePopup] = useState<"preview" | "article">("preview");
+    const [activePopup, setActivePopup] = useState<"preview" | "article" | null>("preview");
     const [dispatchOpen, setDispatchOpen] = useState(false);
     const [email, setEmail] = useState("");
     const [subscribed, setSubscribed] = useState(false);
@@ -138,6 +138,8 @@ export function ComingSoon() {
                     setDispatchOpen(false);
                 } else if (activePopup === "preview") {
                     setActivePopup("article");
+                } else if (activePopup === "article") {
+                    setActivePopup(null);
                 }
             }
         };
@@ -296,15 +298,28 @@ export function ComingSoon() {
                     </div>
                 )}
 
-                {/* Founding Editorial Article Popup (no close button) */}
+                {/* Founding Editorial Article Popup */}
                 {activePopup === "article" && !dispatchOpen && (
                     <div
                         className="cs-modal-backdrop"
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="cs-editorial-title"
+                        onClick={(event) => {
+                            if (event.target === event.currentTarget) setActivePopup(null);
+                        }}
                     >
                         <article className="cs-modal cs-editorial-modal">
+                            <div className="cs-modal-bar">
+                                <button
+                                    type="button"
+                                    className="cs-modal-close"
+                                    aria-label="Close article"
+                                    onClick={() => setActivePopup(null)}
+                                >
+                                    ×
+                                </button>
+                            </div>
                             <div className="cs-editorial-body">
                                 <span className="cs-editorial-eyebrow">FOUNDING EDITORIAL</span>
                                 <h2 id="cs-editorial-title" className="cs-editorial-title">
