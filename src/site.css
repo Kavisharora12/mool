@@ -1,0 +1,14 @@
+.hero-image { object-position: center 57%; }
+.hero-shade { background: linear-gradient(90deg, #26072efa 0%, #2d0d34e8 37%, #2d0d3469 73%, #24082837), linear-gradient(0deg, #23072899, transparent 55%); }
+.hero-copy { max-width: min(710px, 75%); }
+.hero-copy .pill { text-decoration: none; }
+.hero-meta a { color: inherit; }
+.preview-label { margin: 0; font-size: .75rem; font-weight: 800; color: #673776; text-transform: uppercase; letter-spacing: .055em; }
+@media (max-width: 700px) {
+    .hero-copy { max-width: 89%; }
+    .hero-shade { background: linear-gradient(90deg, #25072dfc, #2d0d34de 49%, #2d0d3475), linear-gradient(0deg, #230728a6, transparent 56%); }
+}
+.brand { width: min(205px, 48%); }
+.masthead-inner { min-height: 90px; }
+.footer-brand { width: 146px; }
+@media (max-width: 700px) { .masthead-inner { min-height: 69px; } }

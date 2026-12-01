@@ -1,0 +1,569 @@
+/* Coming Soon landing page matching MOOL reference design */
+
+body:has(.cs-shell) {
+    padding-bottom: 0;
+    background: #200522;
+    overflow-x: hidden;
+}
+
+.cs-shell {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: #2b182e;
+    padding-bottom: 52px;
+}
+
+/* Top Plum Masthead */
+.cs-topbar {
+    position: relative;
+    z-index: 30;
+    background: linear-gradient(180deg, #2b0933 0%, #230629 100%);
+    padding: 18px 20px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 196, 38, 0.18);
+}
+
+.cs-topbar-logo {
+    width: min(260px, 62vw);
+    height: auto;
+    display: block;
+}
+
+/* Main Stage */
+.cs-stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #d8cfd0;
+}
+
+/* Dimmed Editorial Backdrop */
+.cs-backdrop {
+    position: relative;
+    z-index: 1;
+    background: #f4ece0;
+    color: #2f1832;
+    pointer-events: auto;
+    user-select: none;
+}
+
+.cs-mini-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    background: #f9f3e8;
+    border-bottom: 1px solid #e4d8c4;
+    font-size: 0.72rem;
+}
+
+.cs-mini-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cs-mini-logo {
+    width: 72px;
+    height: auto;
+    filter: brightness(0.25) saturate(1.2);
+}
+
+.cs-mini-links {
+    display: flex;
+    gap: 14px;
+    color: #5b455d;
+    font-weight: 600;
+}
+
+.cs-mini-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-mini-search {
+    padding: 4px 12px;
+    border: 1px solid #d5c7b2;
+    border-radius: 999px;
+    color: #826f82;
+    background: #fffdf8;
+}
+
+.cs-mini-btn {
+    padding: 4px 11px;
+    border-radius: 4px;
+    background: #38123e;
+    color: #fbf6ea;
+    font-weight: 600;
+}
+
+/* Hero Preview */
+.cs-hero-preview {
+    position: relative;
+    height: clamp(190px, 28vw, 290px);
+    background: #47324b;
+    overflow: hidden;
+}
+
+.cs-hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    opacity: 0.42;
+    filter: grayscale(35%) contrast(0.95);
+}
+
+.cs-hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(56, 26, 62, 0.25), rgba(26, 10, 30, 0.72));
+}
+
+.cs-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.72);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.cs-hero-arrow.left {
+    left: 14px;
+}
+
+.cs-hero-arrow.right {
+    right: 14px;
+}
+
+.cs-hero-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+}
+
+.cs-hero-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.36);
+}
+
+.cs-hero-dots span.active {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Preview Cards Container */
+.cs-preview-wrap {
+    width: min(980px, calc(100% - 28px));
+    margin: 0 auto;
+    padding: 20px 0 36px;
+}
+
+.cs-top-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.cs-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0;
+    border: 1px solid #e1d4c0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fffaf1;
+    color: inherit;
+    transition: transform 0.18s ease;
+}
+
+.cs-card-trigger {
+    cursor: pointer;
+}
+
+.cs-card-thumb {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #38123e;
+}
+
+.cs-card-thumb.message {
+    background: linear-gradient(135deg, #4b2b3d 0%, #2c1528 100%);
+    padding: 14%;
+}
+
+.cs-card-thumb.logo {
+    background: #2b0933;
+    padding: 12%;
+}
+
+.cs-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cs-card-thumb .cs-thumb-logo {
+    width: 82%;
+    height: auto;
+    object-fit: contain;
+}
+
+.cs-card-body {
+    padding: 10px 12px 12px;
+}
+
+.cs-card-eyebrow {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #9e6b2d;
+    margin-bottom: 4px;
+}
+
+.cs-card-title {
+    margin: 0 0 6px;
+    font: 700 clamp(0.78rem, 1.5vw, 0.96rem)/1.22 "Playfair Display", Georgia, serif;
+    color: #26082d;
+}
+
+.cs-card-meta {
+    font-size: 0.66rem;
+    color: #7d6d7c;
+}
+
+/* 2-Column Editorial Desks */
+.cs-desk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cs-desk-card {
+    border: 1px solid #e1d4c0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fffaf1;
+}
+
+.cs-desk-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #33103a;
+    color: #fdf6e9;
+    font: 700 clamp(0.76rem, 1.5vw, 0.92rem)/1.2 "Playfair Display", Georgia, serif;
+}
+
+.cs-desk-icon {
+    color: #ffc426;
+    font-size: 0.95em;
+}
+
+.cs-desk-thumb {
+    aspect-ratio: 2.25;
+    overflow: hidden;
+}
+
+.cs-desk-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cs-desk-body {
+    padding: 11px 13px 13px;
+}
+
+.cs-desk-body h3 {
+    margin: 0 0 6px;
+    font: 700 clamp(0.84rem, 1.6vw, 1.05rem)/1.22 "Playfair Display", Georgia, serif;
+    color: #26082d;
+}
+
+/* Frosted Wash Overlay */
+.cs-wash {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: linear-gradient(
+        180deg,
+        rgba(34, 16, 40, 0.54) 0%,
+        rgba(28, 15, 34, 0.64) 38%,
+        rgba(28, 15, 34, 0.72) 100%
+    );
+    backdrop-filter: blur(1.5px);
+}
+
+/* Hero COMING SOON text */
+.cs-coming-soon-wrap {
+    position: absolute;
+    top: clamp(74px, 11vw, 128px);
+    left: 0;
+    right: 0;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    padding-inline: 16px;
+}
+
+.cs-coming-soon {
+    margin: 0;
+    font-family: "Oswald", "Impact", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: clamp(3.3rem, 11.5vw, 7.2rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fdf3dc;
+    text-align: center;
+    text-shadow:
+        0 0 30px rgba(255, 229, 173, 0.55),
+        0 4px 20px rgba(16, 4, 20, 0.72);
+}
+
+/* Featured Preview Modal */
+.cs-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    display: grid;
+    place-items: center;
+    padding: 72px 18px 66px;
+    background: rgba(20, 7, 25, 0.34);
+    overflow-y: auto;
+}
+
+.cs-modal {
+    width: min(100%, 420px);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fbf0d9;
+    box-shadow: 0 24px 64px rgba(12, 3, 16, 0.65);
+    animation: cs-modal-in 0.22s ease-out;
+}
+
+@keyframes cs-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cs-modal-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 42px;
+    padding: 0 12px;
+    background: #673d77;
+}
+
+.cs-modal-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fffaf1;
+    font-size: 1.55rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: background-color 0.15s ease;
+}
+
+.cs-modal-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.cs-modal-content {
+    padding: 20px 24px 26px;
+    color: #2f1832;
+    text-align: center;
+}
+
+.cs-modal-art {
+    margin-bottom: 18px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f7ebd2;
+}
+
+.cs-sunrise {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cs-modal-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #ede0c4;
+    color: #5d4755;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cs-modal-title {
+    margin: 14px 0 16px;
+    font: 700 clamp(1.42rem, 4.2vw, 1.78rem)/1.18 "Playfair Display", Georgia, serif;
+    color: #26082d;
+}
+
+.cs-modal-content p {
+    margin: 0 0 14px;
+    text-align: left;
+    font: 400 0.95rem/1.58 "Inter", system-ui, -apple-system, sans-serif;
+    color: #362038;
+}
+
+.cs-modal-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Dispatch Form inside Modal */
+.cs-dispatch-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.cs-dispatch-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbb99b;
+    border-radius: 8px;
+    background: #fffaf1;
+    color: #26082d;
+    font-size: 0.92rem;
+}
+
+.cs-dispatch-form button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #26082d;
+    color: #fbf6ea;
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.cs-dispatch-form button:hover {
+    background: #3d1247;
+}
+
+.cs-dispatch-thanks {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #efe2c8;
+    color: #26082d;
+}
+
+/* Fixed Bottom MOOL Dispatch Bar */
+.cs-dispatch-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    height: 52px;
+    padding: 0 max(22px, calc((100% - 1120px) / 2));
+    border: 0;
+    border-top: 2px solid #26082d;
+    background: #e9e1d4;
+    color: #26082d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.cs-dispatch-bar:hover {
+    background: #f2eadc;
+}
+
+.cs-dispatch-label {
+    font: 700 1.05rem/1 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.01em;
+}
+
+.cs-dispatch-arrow {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .cs-mini-links {
+        display: none;
+    }
+
+    .cs-mini-nav {
+        padding: 8px 14px;
+    }
+
+    .cs-preview-wrap {
+        width: calc(100% - 20px);
+        padding: 14px 0 28px;
+    }
+
+    .cs-top-grid {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .cs-card-body {
+        padding: 7px 8px 9px;
+    }
+
+    .cs-desk-grid {
+        gap: 10px;
+    }
+
+    .cs-desk-body {
+        padding: 8px 10px 10px;
+    }
+
+    .cs-modal-content {
+        padding: 18px 18px 22px;
+    }
+
+    .cs-dispatch-form {
+        flex-direction: column;
+    }
+}
