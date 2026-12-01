@@ -126,7 +126,7 @@ const deskCards = [
 ];
 
 export function ComingSoon() {
-    const [previewOpen, setPreviewOpen] = useState(true);
+    const [activePopup, setActivePopup] = useState<"preview" | "article">("preview");
     const [dispatchOpen, setDispatchOpen] = useState(false);
     const [email, setEmail] = useState("");
     const [subscribed, setSubscribed] = useState(false);
@@ -134,18 +134,25 @@ export function ComingSoon() {
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
-                setPreviewOpen(false);
-                setDispatchOpen(false);
+                if (dispatchOpen) {
+                    setDispatchOpen(false);
+                } else if (activePopup === "preview") {
+                    setActivePopup("article");
+                }
             }
         };
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, []);
+    }, [activePopup, dispatchOpen]);
 
     function handleDispatchSubmit(event: FormEvent) {
         event.preventDefault();
         if (!email.trim()) return;
         setSubscribed(true);
+    }
+
+    function closePreviewToArticle() {
+        setActivePopup("article");
     }
 
     return (
@@ -199,7 +206,7 @@ export function ComingSoon() {
                                     type="button"
                                     className="cs-card cs-card-trigger"
                                     tabIndex={-1}
-                                    onClick={() => setPreviewOpen(true)}
+                                    onClick={() => setActivePopup("preview")}
                                 >
                                     <div className={`cs-card-thumb ${card.variant}`}>
                                         {card.variant === "image" && card.image ? (
@@ -238,27 +245,22 @@ export function ComingSoon() {
                 </div>
 
                 {/* Frosted dark wash over the editorial preview */}
-                <div
-                    className="cs-wash"
-                    onClick={() => {
-                        if (!previewOpen && !dispatchOpen) setPreviewOpen(true);
-                    }}
-                />
+                <div className="cs-wash" />
 
                 {/* Hero Coming Soon Display */}
                 <div className="cs-coming-soon-wrap">
                     <h1 className="cs-coming-soon">COMING SOON</h1>
                 </div>
 
-                {/* Featured Preview Modal (Image 2) */}
-                {previewOpen && (
+                {/* Featured Preview Modal */}
+                {activePopup === "preview" && !dispatchOpen && (
                     <div
                         className="cs-modal-backdrop"
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="cs-preview-title"
                         onClick={(event) => {
-                            if (event.target === event.currentTarget) setPreviewOpen(false);
+                            if (event.target === event.currentTarget) closePreviewToArticle();
                         }}
                     >
                         <div className="cs-modal">
@@ -267,7 +269,7 @@ export function ComingSoon() {
                                     type="button"
                                     className="cs-modal-close"
                                     aria-label="Close preview"
-                                    onClick={() => setPreviewOpen(false)}
+                                    onClick={closePreviewToArticle}
                                 >
                                     ×
                                 </button>
@@ -291,6 +293,99 @@ export function ComingSoon() {
                                 </p>
                             </div>
                         </div>
+                    </div>
+                )}
+
+                {/* Founding Editorial Article Popup (no close button) */}
+                {activePopup === "article" && !dispatchOpen && (
+                    <div
+                        className="cs-modal-backdrop"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="cs-editorial-title"
+                    >
+                        <article className="cs-modal cs-editorial-modal">
+                            <div className="cs-editorial-bar">
+                                <img
+                                    className="cs-editorial-logo"
+                                    src={logo}
+                                    alt="MOOL"
+                                />
+                            </div>
+                            <div className="cs-editorial-body">
+                                <span className="cs-editorial-eyebrow">FOUNDING EDITORIAL</span>
+                                <h2 id="cs-editorial-title" className="cs-editorial-title">
+                                    THE ROOTS OF A RENEWAL
+                                </h2>
+                                <p className="cs-editorial-subtitle">
+                                    Know Your Roots. Reclaim Your Narrative.
+                                </p>
+                                <div className="cs-editorial-rule" aria-hidden="true" />
+
+                                <div className="cs-editorial-copy">
+                                    <p>
+                                        A civilisation that forgets its roots eventually loses its
+                                        identity. A society that allows others to define its
+                                        history, traditions and values risks losing its own voice.
+                                    </p>
+                                    <p>
+                                        India stands at a crucial juncture. Its civilisational
+                                        heritage is repeatedly subjected to political convenience,
+                                        selective interpretations and ideological narratives. From
+                                        the Congress establishment to the BJP establishment, no
+                                        political authority should be beyond scrutiny. Equally,
+                                        those who invoke Dharma for personal influence, political
+                                        patronage or commercial interests must be answerable to the
+                                        very traditions they claim to represent.
+                                    </p>
+                                    <p className="cs-editorial-callout">
+                                        MOOL emerges from this necessity.
+                                    </p>
+                                    <p>
+                                        We are an independent platform for ideas, opinions and
+                                        perspectives rooted in India&apos;s civilisational
+                                        consciousness. Our engagement spans politics, governance,
+                                        society, history, culture and Paramparā.
+                                    </p>
+                                    <p>
+                                        We do not exist to echo political establishments or offer
+                                        unquestioning allegiance to authority. We believe that
+                                        respecting tradition does not mean abandoning critical
+                                        inquiry. Preserving Dharma requires knowledge,
+                                        responsibility and intellectual courage.
+                                    </p>
+                                    <p>
+                                        The future of a civilisation depends not only on what it
+                                        inherits, but on what it chooses to preserve and pass
+                                        forward. The battle for its identity is also a battle of
+                                        ideas, institutions and narratives.
+                                    </p>
+                                    <p>
+                                        MOOL is a beginning, built with conviction despite
+                                        limitations and risks. We intend to grow through
+                                        independent voices, meaningful contributions and people who
+                                        believe this endeavour deserves to exist.
+                                    </p>
+                                    <p>
+                                        We welcome writers, researchers, thinkers and collaborators.
+                                        If you believe in this purpose, contribute, collaborate or
+                                        reach out to support us.
+                                    </p>
+                                </div>
+
+                                <div className="cs-editorial-rule" aria-hidden="true" />
+                                <p className="cs-editorial-closing">
+                                    Preserve the roots. Strengthen the foundation. The stronger the
+                                    foundation, the stronger the force that rises from it.
+                                </p>
+                                <p className="cs-editorial-sign">MOOL &nbsp;|&nbsp; Know Your Roots.</p>
+
+                                <div className="cs-editorial-footer">
+                                    <span>MOOL &nbsp;|&nbsp; INDEPENDENT IDEAS &amp; OPINION</span>
+                                    <span>Back to the Roots. Forward to the Future.</span>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 )}
 
@@ -352,10 +447,7 @@ export function ComingSoon() {
             <button
                 type="button"
                 className="cs-dispatch-bar"
-                onClick={() => {
-                    setPreviewOpen(false);
-                    setDispatchOpen(true);
-                }}
+                onClick={() => setDispatchOpen(true)}
             >
                 <span className="cs-dispatch-label">MOOL Dispatch</span>
                 <span className="cs-dispatch-arrow" aria-hidden="true">→</span>

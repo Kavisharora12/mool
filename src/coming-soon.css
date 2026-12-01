@@ -493,6 +493,115 @@ body:has(.cs-shell) {
     color: #26082d;
 }
 
+/* Founding Editorial Article Popup (no close button) */
+.cs-editorial-modal {
+    width: min(100%, 620px);
+    background: #fffdf9;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100svh - 140px);
+}
+
+.cs-editorial-bar {
+    flex: none;
+    background: #26082d;
+    border-bottom: 2px solid #e0a82e;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cs-editorial-logo {
+    width: min(170px, 46vw);
+    height: auto;
+    display: block;
+}
+
+.cs-editorial-body {
+    overflow-y: auto;
+    padding: 26px 32px 24px;
+    color: #2d1b2e;
+    text-align: center;
+}
+
+.cs-editorial-eyebrow {
+    display: block;
+    font: 700 0.7rem/1.2 "Inter", system-ui, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b88a2e;
+    margin-bottom: 8px;
+}
+
+.cs-editorial-title {
+    margin: 0 0 8px;
+    font: 700 clamp(1.38rem, 4vw, 1.9rem)/1.15 "Playfair Display", Georgia, serif;
+    letter-spacing: 0.01em;
+    color: #26082d;
+    text-transform: uppercase;
+}
+
+.cs-editorial-subtitle {
+    margin: 0;
+    font: 400 0.88rem/1.4 "Inter", system-ui, sans-serif;
+    color: #6a5a68;
+}
+
+.cs-editorial-rule {
+    width: 68px;
+    height: 1.5px;
+    margin: 18px auto;
+    background: #d4a64a;
+}
+
+.cs-editorial-copy {
+    text-align: left;
+    font: 400 0.92rem/1.68 "Inter", system-ui, -apple-system, sans-serif;
+    color: #2d1b2e;
+}
+
+.cs-editorial-copy p {
+    margin: 0 0 13px;
+}
+
+.cs-editorial-copy p:last-child {
+    margin-bottom: 0;
+}
+
+.cs-editorial-callout {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #26082d;
+    margin-block: 16px !important;
+}
+
+.cs-editorial-closing {
+    margin: 0 0 10px;
+    font: 700 0.96rem/1.45 "Playfair Display", Georgia, serif;
+    color: #26082d;
+}
+
+.cs-editorial-sign {
+    margin: 0 0 22px;
+    font: 600 0.78rem/1.3 "Inter", system-ui, sans-serif;
+    color: #b88a2e;
+    letter-spacing: 0.03em;
+}
+
+.cs-editorial-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid #e6d7bd;
+    font: 500 0.68rem/1.3 "Inter", system-ui, sans-serif;
+    color: #6a5a68;
+}
+
 /* Fixed Bottom MOOL Dispatch Bar */
 .cs-dispatch-bar {
     position: fixed;
@@ -561,6 +670,10 @@ body:has(.cs-shell) {
 
     .cs-modal-content {
         padding: 18px 18px 22px;
+    }
+
+    .cs-editorial-body {
+        padding: 20px 18px 18px;
     }
 
     .cs-dispatch-form {
